@@ -63,20 +63,20 @@ docker exec -it kafka /opt/kafka/bin/kafka-topics.sh \
 
 ---
 
-## Análisis Arquitectónico (Fase 4)
+## Análisis Arquitectónico 
 
-### 1. HDFS frente a Kafka: Solución al *Small Files Problem*
-El *NameNode* de HDFS mantiene en memoria RAM todo el árbol de directorios y los metadatos de cada fichero y bloque (~150 bytes por objeto). Cuando los camiones volcaban miles de CSV diminutos por minuto directamente a HDFS, la memoria del *NameNode* se saturaba gestionando metadatos en lugar de datos útiles, degradando todo el clúster.
+### 1. HDFS frente a Kafka:
+El *NameNode* de HDFS mantiene en memoria RAM miles de pequeños ficheros. Cuando los camiones volcaban esos miles de CSV diminutos por minuto directamente a HDFS, la memoria del *NameNode* se saturaba gestionando metadatos en lugar de datos útiles, degradando todo el clúster.
 
-Apache Kafka 4.0 elimina este cuello de botella desacoplando la ingesta mediante un **registro de eventos secuencial e inmutable (*append-only commit log*)**:
+Kafka elimina este cuello de botella desacoplando la ingesta mediante un registro de eventos secuencial e inmutable (*append-only commit log*):
 * **Concatenación en segmentos grandes:** En lugar de crear un fichero por lectura o por camión, cada una de las 3 particiones escribe secuencialmente todos los mensajes al final de grandes archivos de segmento en disco (por defecto de hasta 1 GB).
-* **Compactación hacia HDFS:** En una arquitectura completa, un segundo grupo de consumidores independiente (como Spark Structured Streaming o Kafka Connect) lee el flujo de Kafka en micro-lotes y vuelca los datos acumulados hacia HDFS en **bloques grandes y columnares (Parquet/ORC)**, reduciendo miles de escrituras minúsculas a unos pocos ficheros óptimos por jornada.
+* **Compactación hacia HDFS:** En una arquitectura completa, un segundo grupo de consumidores independiente lee el flujo de Kafka en micro-lotes y vuelca los datos acumulados hacia HDFS en bloques grandes, reduciendo miles de escrituras minúsculas a unos pocos ficheros.
 
-### 2. Claves y paralelismo: Orden cronológico y límite de escalado
-* **Eliminación del parámetro `key` en el productor:** Si no pasamos `key=vehiculo`, el particionador por defecto de Kafka reparte los mensajes entre las 3 particiones siguiendo una estrategia *round-robin* (o *sticky partitioning* por lotes). Dado que **Kafka solo garantiza el orden estricto de los mensajes dentro de una misma partición**, las lecturas de un mismo camión acabarían dispersas en particiones distintas y serían procesadas en paralelo a distinto ritmo por los consumidores, rompiendo la secuencia cronológica necesaria para analizar la evolución térmica de la carga.
-* **Conexión de una 4.ª instancia en `grupo-alertas-frio`:** En Apache Kafka, la **partición es la unidad máxima de paralelismo dentro de un mismo *Consumer Group*** (una partición solo puede ser asignada a un consumidor activo del grupo a la vez). Al contar el topic `telemetria-frio` con **3 particiones**, tres consumidores se repartirán 1 partición cada uno y la **4.ª instancia quedará inactiva en reserva (*standby / idle*)** sin recibir mensajes, actuando únicamente como nodo de respaldo (*failover*) listo para asumir una partición si alguna de las tres instancias principales cae.
+### 2. Claves y paralelismo:
+* **Eliminación del parámetro `key` en el productor:** Si no pasamos `key=vehiculo`, el particionador por defecto de Kafka reparte los mensajes entre las 3 particiones siguiendo una estrategia *round-robin* (o *sticky partitioning* por lotes). Dado que Kafka solo garantiza el orden estricto de los mensajes dentro de una misma partición, las lecturas de un mismo camión acabarían dispersas en particiones distintas y serían procesadas en paralelo a distinto ritmo por los consumidores, rompiendo la secuencia  necesaria para analizar la evolución térmica de la carga.
+* **Conexión de una 4.ª instancia en `grupo-alertas-frio`:** En Apache Kafka, una partición solo puede ser asignada a un consumidor activo del grupo a la vez. Al contar el topic `telemetria-frio` con **3 particiones**, tres consumidores se repartirán 1 partición cada uno y la 4.ª instancia quedará inactiva sin recibir mensajes, actuando únicamente como nodo de respaldo listo para asumir una partición si alguna de las tres instancias principales cae.
 
-### 3. Puente hacia Apache Spark: Coexistencia de *Listeners* en Docker
+### 3. Puente hacia Apache Spark:
 Para que un contenedor de Apache Spark Structured Streaming ubicado en la misma red interna de Docker (`devbox-net`) lea de `telemetria-frio` mientras nuestros scripts locales en Python siguen conectando desde la máquina anfitriona (`localhost`), es necesario configurar **dos *listeners* diferenciados** en `KAFKA_ADVERTISED_LISTENERS` dentro de `docker-compose.yml`:
 
 ```yaml
@@ -86,4 +86,4 @@ KAFKA_ADVERTISED_LISTENERS: 'PLAINTEXT_HOST://localhost:9092,PLAINTEXT://kafka:1
 KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT'
 ```
 
-*(Nota: En el `docker-compose.yml` actual del proyecto ya se ha dejado preconfigurada esta doble exposición).* Con esta configuración, los clientes externos (nuestros scripts Python en el host) reciben la dirección anunciada `localhost:9092`, mientras que los contenedores internos de Docker (como `spark-master`/`spark-worker`) se conectan mediante el DNS interno de Docker a `kafka:19092`, evitando que Spark intente conectarse erróneamente a su propio `localhost` interno.
+> **Nota:** Los valores concretos registrados en la salida de `productor_frio.py` (`E2`) difieren de los reflejados en las evidencias posteriores (`E3A`, `E3B` y `alertas_detectadas.log`) debido a que la primera ejecución del productor se realizó en el entorno de clase, mientras que las pruebas de consumo, reequilibrio de grupo y registro de alertas se llevaron a cabo posteriormente en mi casa sobre un despliegue limpio. Dado que los datos de telemetría se generan de forma simulada y aleatoria en cada ejecución, la variación en los valores concretos no afecta en nada al comportamiento ni a la validez del sistema, funcionando el pipeline de manera idéntica en ambos entornos.
