@@ -1,0 +1,75 @@
+PS C:\Users\manu2\Documents\kafka-cadena-frio-5074> python src/productor_frio.py
+Iniciando transmisión de telemetría hacia 'telemetria-frio' (60 eventos)...
+
+[01/60] Vehículo: CAM-01 | Temp: -19.0 °C            | Partición: 2 | Offset: 0
+[02/60] Vehículo: CAM-02 | Temp: -19.8 °C            | Partición: 1 | Offset: 0
+[03/60] Vehículo: CAM-03 | Temp: -19.2 °C            | Partición: 0 | Offset: 0
+[04/60] Vehículo: CAM-04 | Temp: -18.8 °C            | Partición: 1 | Offset: 1
+[05/60] Vehículo: CAM-01 | Temp: -19.5 °C            | Partición: 2 | Offset: 1
+[06/60] Vehículo: CAM-02 | Temp: -21.5 °C            | Partición: 1 | Offset: 2
+[07/60] Vehículo: CAM-03 | Temp: -19.0 °C            | Partición: 0 | Offset: 1
+[08/60] Vehículo: CAM-04 | Temp: -21.9 °C            | Partición: 1 | Offset: 3
+[09/60] Vehículo: CAM-01 | Temp: -20.4 °C            | Partición: 2 | Offset: 2
+[10/60] Vehículo: CAM-02 | Temp: -15.2 °C [ANOMALÍA] | Partición: 1 | Offset: 4
+[11/60] Vehículo: CAM-03 | Temp: -21.8 °C            | Partición: 0 | Offset: 2
+[12/60] Vehículo: CAM-04 | Temp: -19.4 °C            | Partición: 1 | Offset: 5
+[13/60] Vehículo: CAM-01 | Temp: -20.0 °C            | Partición: 2 | Offset: 3
+[14/60] Vehículo: CAM-02 | Temp: -21.1 °C            | Partición: 1 | Offset: 6
+[15/60] Vehículo: CAM-03 | Temp: -15.4 °C [ANOMALÍA] | Partición: 0 | Offset: 3
+[16/60] Vehículo: CAM-04 | Temp: -17.2 °C [ANOMALÍA] | Partición: 1 | Offset: 7
+[17/60] Vehículo: CAM-01 | Temp: -20.0 °C            | Partición: 2 | Offset: 4
+[18/60] Vehículo: CAM-02 | Temp: -21.0 °C            | Partición: 1 | Offset: 8
+[19/60] Vehículo: CAM-03 | Temp: -18.6 °C            | Partición: 0 | Offset: 4
+[20/60] Vehículo: CAM-04 | Temp: -21.6 °C            | Partición: 1 | Offset: 9
+[21/60] Vehículo: CAM-01 | Temp: -20.2 °C            | Partición: 2 | Offset: 5
+[22/60] Vehículo: CAM-02 | Temp: -19.1 °C            | Partición: 1 | Offset: 10
+[23/60] Vehículo: CAM-03 | Temp: -21.9 °C            | Partición: 0 | Offset: 5
+[24/60] Vehículo: CAM-04 | Temp: -21.7 °C            | Partición: 1 | Offset: 11
+[25/60] Vehículo: CAM-01 | Temp: -19.7 °C            | Partición: 2 | Offset: 6
+[26/60] Vehículo: CAM-02 | Temp: -22.0 °C            | Partición: 1 | Offset: 12
+[27/60] Vehículo: CAM-03 | Temp: -21.1 °C            | Partición: 0 | Offset: 6
+[28/60] Vehículo: CAM-04 | Temp: -19.2 °C            | Partición: 1 | Offset: 13
+[29/60] Vehículo: CAM-01 | Temp: -21.3 °C            | Partición: 2 | Offset: 7
+[30/60] Vehículo: CAM-02 | Temp: -14.2 °C [ANOMALÍA] | Partición: 1 | Offset: 14
+[31/60] Vehículo: CAM-03 | Temp: -21.2 °C            | Partición: 0 | Offset: 7
+[32/60] Vehículo: CAM-04 | Temp: -21.7 °C            | Partición: 1 | Offset: 15
+[33/60] Vehículo: CAM-01 | Temp: -21.4 °C            | Partición: 2 | Offset: 8
+[34/60] Vehículo: CAM-02 | Temp: -22.0 °C            | Partición: 1 | Offset: 16
+[35/60] Vehículo: CAM-03 | Temp: -16.3 °C [ANOMALÍA] | Partición: 0 | Offset: 8
+[36/60] Vehículo: CAM-04 | Temp: -19.5 °C            | Partición: 1 | Offset: 17
+[37/60] Vehículo: CAM-01 | Temp: -19.8 °C            | Partición: 2 | Offset: 9
+[38/60] Vehículo: CAM-02 | Temp: -20.0 °C            | Partición: 1 | Offset: 18
+[39/60] Vehículo: CAM-03 | Temp: -18.9 °C            | Partición: 0 | Offset: 9
+[40/60] Vehículo: CAM-04 | Temp: -20.0 °C            | Partición: 1 | Offset: 19
+[41/60] Vehículo: CAM-01 | Temp: -22.0 °C            | Partición: 2 | Offset: 10
+[42/60] Vehículo: CAM-02 | Temp: -21.3 °C            | Partición: 1 | Offset: 20
+[43/60] Vehículo: CAM-03 | Temp: -19.0 °C            | Partición: 0 | Offset: 10
+[44/60] Vehículo: CAM-04 | Temp: -20.6 °C            | Partición: 1 | Offset: 21
+[45/60] Vehículo: CAM-01 | Temp: -19.2 °C            | Partición: 2 | Offset: 11
+[46/60] Vehículo: CAM-02 | Temp: -19.9 °C            | Partición: 1 | Offset: 22
+[47/60] Vehículo: CAM-03 | Temp: -21.2 °C            | Partición: 0 | Offset: 11
+[48/60] Vehículo: CAM-04 | Temp: -14.2 °C [ANOMALÍA] | Partición: 1 | Offset: 23
+[49/60] Vehículo: CAM-01 | Temp: -19.0 °C            | Partición: 2 | Offset: 12
+[50/60] Vehículo: CAM-02 | Temp: -18.8 °C            | Partición: 1 | Offset: 24
+[51/60] Vehículo: CAM-03 | Temp: -15.2 °C [ANOMALÍA] | Partición: 0 | Offset: 12
+[52/60] Vehículo: CAM-04 | Temp: -21.2 °C            | Partición: 1 | Offset: 25
+[53/60] Vehículo: CAM-01 | Temp: -18.8 °C            | Partición: 2 | Offset: 13
+[54/60] Vehículo: CAM-02 | Temp: -19.9 °C            | Partición: 1 | Offset: 26
+[55/60] Vehículo: CAM-03 | Temp: -21.1 °C            | Partición: 0 | Offset: 13
+[56/60] Vehículo: CAM-04 | Temp: -21.7 °C            | Partición: 1 | Offset: 27
+[57/60] Vehículo: CAM-01 | Temp: -14.5 °C [ANOMALÍA] | Partición: 2 | Offset: 14
+[58/60] Vehículo: CAM-02 | Temp: -20.0 °C            | Partición: 1 | Offset: 28
+[59/60] Vehículo: CAM-03 | Temp: -21.6 °C            | Partición: 0 | Offset: 14
+[60/60] Vehículo: CAM-04 | Temp: -20.3 °C            | Partición: 1 | Offset: 29
+
+=======================================================
+Transmisión finalizada. Total eventos enviados: 60
+Total anomalías térmicas emitidas (> -18.0 °C): 8
+=======================================================
+PS C:\Users\manu2\Documents\kafka-cadena-frio-5074> docker exec -it kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group grupo-alertas-frio
+
+GROUP              TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                             HOST            CLIENT-ID
+grupo-alertas-frio telemetria-frio 0          15              15              0               kafka-python-2.2.3-bace94c0-6b98-40eb-b8d9-f6e4650c58d4 /172.23.0.1     kafka-python-2.2.3
+grupo-alertas-frio telemetria-frio 2          15              15              0               kafka-python-2.2.3-bace94c0-6b98-40eb-b8d9-f6e4650c58d4 /172.23.0.1     kafka-python-2.2.3
+grupo-alertas-frio telemetria-frio 1          30              30              0               kafka-python-2.2.3-bace94c0-6b98-40eb-b8d9-f6e4650c58d4 /172.23.0.1     kafka-python-2.2.3
+PS C:\Users\manu2\Documents\kafka-cadena-frio-5074> 
